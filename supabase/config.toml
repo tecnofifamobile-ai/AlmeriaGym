@@ -1,0 +1,25 @@
+project_id = "almeriagym-demo"
+
+[api]
+port = 55321
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 17
+
+[db.migrations]
+enabled = false
+
+[db.seed]
+enabled = false
+
+[auth]
+site_url = "http://localhost:3000"
+enable_signup = false
+
+[studio]
+enabled = false
+
+[analytics]
+enabled = false

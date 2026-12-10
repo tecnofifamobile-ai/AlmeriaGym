@@ -110,6 +110,103 @@ create trigger sincronizar_fecha_inactivacion_gimnasta
 before update of activo on public.gimnastas
 for each row execute function public.sincronizar_fecha_inactivacion_gimnasta();
 
+-- ===== GRUPOS, MATRÍCULAS Y ASISTENCIAS =====
+-- Declaraciones base que preceden a sus índices, funciones y políticas.
+create table if not exists grupos (
+  id uuid primary key default gen_random_uuid(),
+  nombre text not null,
+  sede text not null,
+  entrenador text,
+  telefono_contacto text,
+  estado text default 'activo',
+  padre_id uuid references grupos(id) on delete restrict,
+  dias jsonb,
+  horarios jsonb,
+  fecha_inicio date,
+  fecha_fin date,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists grupo_gimnastas (
+  id uuid primary key default gen_random_uuid(),
+  grupo_id uuid not null references grupos(id) on delete restrict,
+  gimnasta_id uuid not null references gimnastas(id) on delete restrict,
+  hora_inicio time,
+  hora_fin time,
+  horarios jsonb,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists asistencias (
+  id uuid primary key default gen_random_uuid(),
+  grupo_id uuid not null references grupos(id) on delete restrict,
+  gimnasta_id uuid not null references gimnastas(id) on delete restrict,
+  fecha date not null,
+  estado text not null check (estado in ('presente', 'ausente', 'justificado')),
+  observaciones text,
+  created_at timestamptz not null default now(),
+  unique (grupo_id, gimnasta_id, fecha)
+);
+
+alter table grupos enable row level security;
+alter table grupo_gimnastas enable row level security;
+alter table asistencias enable row level security;
+create policy auth_all_grupos on grupos for all to authenticated using (true) with check (true);
+create policy auth_all_grupo_gimnastas on grupo_gimnastas for all to authenticated using (true) with check (true);
+create policy auth_all_asistencias on asistencias for all to authenticated using (true) with check (true);
+
+create table if not exists public.gimnastas_prueba_meses (
+  gimnasta_id uuid not null references public.gimnastas(id) on delete cascade,
+  mes date not null,
+  created_at timestamptz not null default now(),
+  primary key (gimnasta_id, mes),
+  constraint gimnastas_prueba_meses_primer_dia check (mes = date_trunc('month', mes)::date)
+);
+
+alter table public.gimnastas_prueba_meses enable row level security;
+
+drop policy if exists "auth_all_gimnastas_prueba_meses" on public.gimnastas_prueba_meses;
+create policy "auth_all_gimnastas_prueba_meses"
+  on public.gimnastas_prueba_meses
+  for all
+  to authenticated
+  using (true)
+  with check (true);
+
+create or replace function public.registrar_mes_prueba_gimnasta()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.en_prueba or (tg_op = 'UPDATE' and old.en_prueba) then
+    insert into public.gimnastas_prueba_meses (gimnasta_id, mes)
+    values (
+      new.id,
+      date_trunc('month', timezone('Europe/Madrid', now()))::date
+    )
+    on conflict (gimnasta_id, mes) do nothing;
+  end if;
+  return new;
+end;
+$$;
+
+revoke execute on function public.registrar_mes_prueba_gimnasta() from public, anon, authenticated;
+
+drop trigger if exists registrar_mes_prueba_gimnasta on public.gimnastas;
+create trigger registrar_mes_prueba_gimnasta
+after insert or update of en_prueba on public.gimnastas
+for each row execute function public.registrar_mes_prueba_gimnasta();
+
+insert into public.gimnastas_prueba_meses (gimnasta_id, mes)
+select
+  id,
+  date_trunc('month', timezone('Europe/Madrid', now()))::date
+from public.gimnastas
+where en_prueba = true
+on conflict (gimnasta_id, mes) do nothing;
+
 -- ===== CONJUNTOS =====
 create table if not exists conjuntos (
   id uuid primary key default gen_random_uuid(),

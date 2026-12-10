@@ -63,6 +63,7 @@ next-env.d.ts
 
 # Caché local del CLI de Supabase
 /supabase/.temp/
+/supabase/.branches/
 /services/whatsapp/node_modules/
 
 # Configuración e informes privados locales

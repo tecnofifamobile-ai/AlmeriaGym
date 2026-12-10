@@ -13,7 +13,9 @@
     "test:grupos": "tsx --test tests/asignacion-grupos.test.ts",
     "extension:build": "node scripts/generar-extension-whatsapp.mjs",
     "plantilla:expediente": "tsx scripts/generar-ejemplo-expediente.ts",
-    "plantilla:grupo": "tsx scripts/generar-ejemplo-expediente-grupo.ts"
+    "plantilla:grupo": "tsx scripts/generar-ejemplo-expediente-grupo.ts",
+    "db:demo": "node scripts/demo-db.mjs",
+    "demo": "node scripts/demo-db.mjs --serve"
   },
   "dependencies": {
     "@capacitor/core": "^8.5.1",
