@@ -1,0 +1,41 @@
+.action.action {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+}
+
+@media (pointer: coarse) {
+  .action.action {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+.action.action.edit:is(:hover, :focus-visible) {
+  --glass-button-background: #34d399;
+  --glass-button-foreground: #065f46;
+  background: linear-gradient(135deg, #ecfdf5, #a7f3d0 55%, #34d399);
+  border-color: #34d399;
+  color: #065f46;
+}
+
+.action.action.archive:is(:hover, :focus-visible) {
+  --glass-button-background: #facc15;
+  --glass-button-foreground: #854d0e;
+  background: linear-gradient(135deg, #fffbea, #fde68a 55%, #facc15);
+  border-color: #eab308;
+  color: #854d0e;
+}
+
+.action.action.delete:is(:hover, :focus-visible) {
+  --glass-button-background: #ef4444;
+  --glass-button-foreground: #991b1b;
+  background: linear-gradient(135deg, #fff1f2, #fecaca 55%, #f87171);
+  border-color: #f87171;
+  color: #991b1b;
+}

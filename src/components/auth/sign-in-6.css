@@ -1,0 +1,34 @@
+/* AcroStella login theme, scoped to the login and its access notice. */
+.sign-in-6-theme {
+  --primary: var(--brand-navy, #071a33);
+  --primary-foreground: oklch(100% 0 0);
+  --background: oklch(98.6% 0 0);
+  --foreground: var(--brand-navy, #071a33);
+  --card: oklch(100% .00011 271.152);
+  --card-foreground: var(--brand-navy, #071a33);
+  --muted: oklch(95.21% 0 0);
+  --muted-foreground: #607086;
+  --accent: #eef3f9;
+  --accent-foreground: var(--brand-navy, #071a33);
+  --border: oklch(93.2% 0 0);
+  --input: oklch(88.22% 0 0);
+  --ring: var(--brand-navy-soft, #102b4e);
+  --radius: .7rem;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@layer base {
+  .sign-in-6-theme :where(*) { border-color: var(--border); }
+}
+
+.sign-in-6-theme [data-slot="card"] { border-radius: calc(var(--radius) + 4px); }
+.sign-in-6-theme :is([data-slot="button"], [data-slot="input"]) { border-radius: calc(var(--radius) - 2px); }
+
+.sign-in-6-theme .sign-in-6-photo {
+  background-color: #10233c;
+  background-image: linear-gradient(180deg, rgb(9 22 41 / 62%) 0%, rgb(9 22 41 / 10%) 36%, rgb(9 22 41 / 28%) 58%, rgb(9 22 41 / 88%) 100%), url('/login-acrostella.jpg');
+  background-position: center;
+  background-size: cover;
+}

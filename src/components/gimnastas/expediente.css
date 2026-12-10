@@ -1,0 +1,31 @@
+.expediente-tabs .liquid-glass-shell,
+.expediente-tabs .liquid-glass-control {
+  width: 100%;
+  min-width: 0;
+}
+.expediente-tabs .liquid-glass-scroll {
+  width: calc(100% + 16px);
+}
+.expediente-tabs .liquid-glass-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 8px;
+}
+.expediente-panel:not([hidden]) {
+  animation: expediente-entrar 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes expediente-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .expediente-panel:not([hidden]) {
+    animation: none;
+  }
+}

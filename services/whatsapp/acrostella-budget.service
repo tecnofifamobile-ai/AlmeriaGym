@@ -1,0 +1,14 @@
+[Unit]
+Description=AcroStella monthly traffic limit
+Before=acrostella-whatsapp.service
+After=network-online.target
+Wants=network-online.target
+OnFailure=poweroff.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/acrostella-whatsapp/budget-guard.py
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

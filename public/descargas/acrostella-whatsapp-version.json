@@ -1,0 +1,17 @@
+{
+  "version": "1.2.0",
+  "sha256": "28b0cd60958ae4c5f697696701f5c53631d6c8ce07aceedd7c1c4a288408ed41",
+  "archivos": {
+    "manifest.json": "3ca14850f855924122ac16c532adc8b1e319ab6fc0f108f28d96091dd9db9ef5",
+    "background.js": "e58ced2bae3d8116267fe35d4499bc4f96de8ecba556729f050797a807b53b2c",
+    "content.js": "aff0bf43b3378725a342a6ec042d05b867091d4483fd3fd7e4c5f036d0908e1b",
+    "whatsapp-api.js": "006bb013c7d2ee6bc82753ac21362e7482c19ea6c7147429472f7fa0b23a94e1",
+    "README.md": "966c670736dbbf4ac9fd078c35d54a478ea717bb28ce7ba5112826843c896b8d",
+    "Actualizar.cmd": "5a4fb9316f6830d6e2946d76841dee4ea213d01d9f03dca0e26f5fa9754777a8",
+    "actualizar.ps1": "010300fd396d7d2b0e2d3a62e30eff91c4d3bc2fad9a06f83cce2dc406e89cf1",
+    "vendor/wppconnect-wa.js": "813ccb4e3641f594e8cab463f477741ce804904d6b8fca936c7360b1a9b6bacd",
+    "vendor/LICENSE-wa-js": "dd8188e155a1b5600c909ec40eb22e2b706b8a77111fd2ca56673b22d07e7eae",
+    "vendor/wppconnect-wa.js.LICENSE.txt": "f856a0bbc414af5565394409cc6471bce1796840854e785cc78ca7d417b3e432",
+    "vendor/README.md": "4d008d6484b723e91b8c765e617585050620831957ea709cd737146b14401501"
+  }
+}

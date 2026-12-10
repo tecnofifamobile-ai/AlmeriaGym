@@ -1,0 +1,72 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# Configuración de equipo y respaldos privados de traslado
+/mcp.json
+/test_db.js
+/historial-solo-local.bundle
+/cambios-locales.patch
+/.tmp/
+/tmp/
+/temp_unzip*/
+/docs/test_output.xlsx
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+.vercel
+
+/.acrostella-traslado
+
+/iniciar-local.sh
+
+# Utilidades de inspección locales; no son parte de la aplicación
+/inspect_*.js
+/test_zip.js
+
+# Caché local del CLI de Supabase
+/supabase/.temp/
+/services/whatsapp/node_modules/
+
+# Configuración e informes privados locales
+/.local/
+
+# Archivos de bloqueo temporales de Office
+~$*

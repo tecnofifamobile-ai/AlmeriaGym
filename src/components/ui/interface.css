@@ -1,0 +1,143 @@
+/* Shared interface contract: opaque content, optical controls, one spacing scale. */
+.app-sidebar.app-sidebar {
+  background: #f7f8fa;
+  box-shadow: none;
+  border-color: var(--border-soft);
+}
+.sidebar-brand { box-shadow: none; }
+.nav-glass-sidebar.nav-glass-sidebar {
+  background: linear-gradient(140deg, #e4f4ec, #f0f8f4);
+  box-shadow: inset 0 1px 0 white, inset 0 0 0 1px #cbe6d8, 0 1px 3px #071a3308;
+}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 120;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: white;
+  color: #071a33;
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); }
+.toolbar-card.toolbar-card {
+  padding: 16px;
+  gap: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.settings-row {
+  min-width: 0;
+  min-height: 44px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+}
+.settings-switch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  min-height: 56px;
+  cursor: pointer;
+}
+.settings-switch-copy { display: block; min-width: 0; }
+.settings-switch-title {
+  display: block;
+  color: #17243a;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.settings-switch-description {
+  display: block;
+  margin-top: 4px;
+  color: #5b677a;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.settings-switch-row .liquid-switch { align-self: center; }
+.settings-link { background: white; border-color: var(--border-soft); }
+.resource-card { min-width: 0; }
+.resource-card:focus-visible { outline-offset: 4px; }
+.data-row { min-height: 72px; }
+.data-row.gimnasta-row { height: 60px; min-height: 60px; }
+.data-table th {
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.data-table td { vertical-align: middle; }
+.data-table tbody tr:last-child { border-bottom: 0; }
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+}
+.danger-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #fecdd3;
+  border-radius: 999px;
+  background: #fff5f5;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 150ms ease;
+}
+.danger-action:hover { background: #fee2e2; }
+.danger-action:disabled { opacity: .5; }
+.form-section.form-section {
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+.form-section .card-title {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-color: var(--border-soft);
+}
+.gimnasta-form .form-fields { gap: 20px 24px; }
+.app-shell :is(.form-control, select, textarea) { box-shadow: none; }
+.app-shell input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.glass-input),
+.app-shell select { min-height: 44px; max-width: 100%; }
+.app-shell :is(textarea, select, input) { accent-color: #087f59; }
+.modal-dialog.modal-dialog { border-radius: 22px; }
+.modal-dialog fieldset { background: var(--background); }
+.modal-dialog .form-section { padding: 16px; background: #fff; }
+.modal-dialog .form-section .form-section { background: white; }
+.modal-dialog :is(h2, h3) { overflow-wrap: anywhere; }
+.modal-dialog .sticky { background: #fff; }
+.modal-dialog > form.glass-panel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.mobile-more-sheet { background: #f7f8fa; }
+.mobile-bottom-nav.mobile-bottom-nav {
+  background: #fff;
+  border-color: var(--border-soft);
+  box-shadow: 0 4px 20px #071a3312;
+}
+.empty-state.empty-state { background: white; box-shadow: none; }
+@media (max-width: 639px) {
+  .form-section.form-section { padding: 16px; }
+  .page-actions { display: flex; justify-content: flex-start; gap: 8px; }
+  .page-actions > * { width: auto; }
+  .form-actions > * { flex: 1 1 160px; }
+  .toolbar-card.toolbar-card { padding: 12px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app-sidebar.app-sidebar { background: #f7f8fa; }
+}

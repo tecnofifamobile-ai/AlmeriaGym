@@ -1,0 +1,537 @@
+:root {
+  --motion-glass-duration: 180ms;
+  --motion-glass-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Den Dionigi optical surfaces adapted to compact, responsive application controls. */
+.liquid-glass-control {
+  --motion-glass-duration: 340ms;
+  --c-glass: #bbbbbc;
+  --c-light: #fff;
+  --c-dark: #000;
+  --c-content: #224;
+  --c-action: #0052f5;
+  --glass-reflex-dark: 1;
+  --glass-reflex-light: 1;
+  --saturation: 150%;
+}
+.liquid-glass-shell {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  vertical-align: middle;
+}
+/* El halo queda fuera del scroll: sus bordes llegan a transparencia sin recorte. */
+.liquid-glass-shell::before {
+  content: "";
+  position: absolute;
+  inset: -14px -12px -18px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse closest-side at 50% 56%,
+    rgba(0, 0, 0, 0.11) 0%,
+    rgba(0, 0, 0, 0.055) 46%,
+    rgba(0, 0, 0, 0.015) 72%,
+    transparent 100%
+  );
+}
+.liquid-glass-scroll {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% + 16px);
+  overflow-x: auto;
+  padding: 8px;
+  margin: -8px;
+  vertical-align: middle;
+}
+.liquid-glass-scroll .liquid-glass-control {
+  min-width: max-content;
+}
+.liquid-glass-tab {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--c);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.liquid-glass-tab:focus-visible {
+  outline: 2px solid #0d9f6e;
+  outline-offset: -2px;
+}
+.liquid-glass-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  width: var(--glass-width);
+  height: var(--glass-height, 100%);
+  transform: translate(var(--glass-x), var(--glass-y, 0px));
+}
+[data-liquid-switcher][data-lens-ready] .liquid-glass-indicator {
+  opacity: 1;
+}
+.liquid-glass-control {
+  backdrop-filter: blur(8px) saturate(150%);
+}
+.liquid-glass-control {
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 48px;
+  font-size: 14px;
+  background-color: var(--c-glass);
+  border: none;
+  border-radius: 99em;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 2px 6px;
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  flex-wrap: nowrap;
+}
+@supports (color: color-mix(in lab, red, red)) {
+  .liquid-glass-control {
+    background-color: color-mix(in srgb, var(--c-glass) 12%, transparent);
+  }
+}
+.liquid-glass-control {
+  -webkit-backdrop-filter: blur(8px) saturate(var(--saturation));
+  box-shadow:
+    inset 0 0 0 1px var(--c-light),
+    inset 1.8px 3px 0 -2px var(--c-light),
+    inset -2px -2px 0 -2px var(--c-light),
+    inset -3px -8px 1px -6px var(--c-light),
+    inset -0.3px -1px 4px 0 var(--c-dark),
+    inset -1.5px 2.5px 0 -2px var(--c-dark),
+    inset 0 3px 4px -2px var(--c-dark),
+    inset 2px -6.5px 1px -4px var(--c-dark),
+    0 1px 5px 0 var(--c-dark);
+}
+@supports (color: color-mix(in lab, red, red)) {
+  .liquid-glass-control {
+    box-shadow:
+      inset 0 0 0 1px
+        color-mix(
+          in srgb,
+          var(--c-light) calc(var(--glass-reflex-light) * 10%),
+          transparent
+        ),
+      inset 1.8px 3px 0 -2px
+        color-mix(
+          in srgb,
+          var(--c-light) calc(var(--glass-reflex-light) * 90%),
+          transparent
+        ),
+      inset -2px -2px 0 -2px
+        color-mix(
+          in srgb,
+          var(--c-light) calc(var(--glass-reflex-light) * 80%),
+          transparent
+        ),
+      inset -3px -8px 1px -6px
+        color-mix(
+          in srgb,
+          var(--c-light) calc(var(--glass-reflex-light) * 60%),
+          transparent
+        ),
+      inset -0.3px -1px 4px
+        color-mix(
+          in srgb,
+          var(--c-dark) calc(var(--glass-reflex-dark) * 12%),
+          transparent
+        ),
+      inset -1.5px 2.5px 0 -2px
+        color-mix(
+          in srgb,
+          var(--c-dark) calc(var(--glass-reflex-dark) * 20%),
+          transparent
+        ),
+      inset 0 3px 4px -2px
+        color-mix(
+          in srgb,
+          var(--c-dark) calc(var(--glass-reflex-dark) * 20%),
+          transparent
+        ),
+      inset 2px -6.5px 1px -4px
+        color-mix(
+          in srgb,
+          var(--c-dark) calc(var(--glass-reflex-dark) * 10%),
+          transparent
+        ),
+      0 1px 5px
+        color-mix(
+          in srgb,
+          var(--c-dark) calc(var(--glass-reflex-dark) * 10%),
+          transparent
+        );
+  }
+}
+.liquid-glass-control {
+  transition:
+    background-color var(--motion-glass-duration) var(--motion-glass-ease),
+    box-shadow var(--motion-glass-duration) var(--motion-glass-ease);
+}
+.liquid-glass-legend {
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  border: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  position: absolute;
+  overflow: hidden;
+}
+.liquid-glass-input {
+  clip: rect(0 0 0 0);
+  clip-path: inset(100%);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+}
+.liquid-glass-icon {
+  width: 28px;
+  height: 28px;
+  transition: scale 0.2s cubic-bezier(0.5, 0, 0, 1);
+  display: block;
+}
+.liquid-glass-filter {
+  z-index: -1;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.liquid-glass-tab {
+  --c: var(--c-content);
+  font: inherit;
+  font-weight: 500;
+  box-sizing: border-box;
+  opacity: 1;
+  border-radius: 99em;
+  justify-content: center;
+  align-items: center;
+  min-width: 52px;
+  flex: 1 0 auto;
+  height: 100%;
+  padding: 0 12px;
+  transition: all 0.16s;
+  display: flex;
+}
+.liquid-glass-tab {
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-native-scroll] .liquid-glass-tab:not([aria-selected="true"]) {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.liquid-glass-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+/* Exactly one visible text plane, with no moving masks or duplicate glyphs. */
+[data-lens-ready] .liquid-glass-label {
+  opacity: 0;
+}
+.liquid-glass-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+.liquid-glass-defs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-lens-ready] .liquid-glass-scene {
+  opacity: 1;
+}
+.liquid-glass-tab:focus-visible {
+  z-index: 4;
+}
+.liquid-glass-copy {
+  --c: var(--c-content);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-inline: 12px;
+  white-space: nowrap;
+  color: var(--c-content);
+  font-weight: 500;
+  font-size: inherit;
+}
+[data-liquid-switcher][data-dragging] {
+  cursor: grabbing;
+}
+[data-dragging] .liquid-glass-tab {
+  cursor: grabbing;
+}
+[data-dragging] .liquid-glass-lens,
+[data-pressed] .liquid-glass-lens {
+  background-color: rgba(187, 187, 188, 0.3);
+}
+.liquid-glass-tab:hover {
+  --c: var(--c-action);
+  cursor: pointer;
+}
+.liquid-glass-tab:hover .liquid-glass-icon {
+  scale: 1.2;
+}
+.liquid-glass-tab[aria-selected="true"] {
+  --c: var(--c-content);
+  cursor: grab;
+}
+[data-dragging] .liquid-glass-tab[aria-selected="true"] {
+  cursor: grabbing;
+}
+.liquid-glass-tab[aria-selected="true"] .liquid-glass-icon {
+  scale: 1;
+}
+.liquid-glass-lens {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--c-glass);
+  border-radius: 99em;
+  width: 100%;
+  height: 100%;
+  display: block;
+  margin: 0;
+}
+.liquid-glass-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.2) 35% 65%,
+    rgba(255, 255, 255, 0.7)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: calc(0.7 + 0.3 * var(--glass-press, 0));
+}
+@supports (color: color-mix(in lab, red, red)) {
+  .liquid-glass-lens {
+    background-color: color-mix(in srgb, var(--c-glass) 36%, transparent);
+  }
+}
+.liquid-glass-lens {
+  box-shadow:
+    inset 0 0 0 1px var(--c-light),
+    inset 2px 1px 0 -1px var(--c-light),
+    inset -1.5px -1px 0 -1px var(--c-light),
+    inset -2px -6px 1px -5px var(--c-light),
+    inset -1px 2px 3px -1px var(--c-dark),
+    inset 0 -4px 1px -2px var(--c-dark),
+    0 2px 4px 0 var(--c-dark);
+}
+@supports (color: color-mix(in lab, red, red)) {
+  .liquid-glass-lens {
+    box-shadow:
+      inset 0 0 0 1px
+        color-mix(
+          in srgb,
+          var(--c-light) calc(var(--glass-reflex-light) * 10%),
+          transparent
+        ),
+      inset 2px 1px 0 -1px
+        color-mix(
+          in srgb,
+          var(--c-light) calc(var(--glass-reflex-light) * 90%),
+          transparent
+        ),
+      inset -1.5px -1px 0 -1px
+        color-mix(
+          in srgb,
+          var(--c-light) calc(var(--glass-reflex-light) * 80%),
+          transparent
+        ),
+      inset -2px -6px 1px -5px
+        color-mix(
+          in srgb,
+          var(--c-light) calc(var(--glass-reflex-light) * 60%),
+          transparent
+        ),
+      inset -1px 2px 3px -1px
+        color-mix(
+          in srgb,
+          var(--c-dark) calc(var(--glass-reflex-dark) * 20%),
+          transparent
+        ),
+      inset 0 -4px 1px -2px
+        color-mix(
+          in srgb,
+          var(--c-dark) calc(var(--glass-reflex-dark) * 10%),
+          transparent
+        ),
+      0 2px 4px
+        color-mix(
+          in srgb,
+          var(--c-dark) calc(var(--glass-reflex-dark) * 8%),
+          transparent
+        );
+  }
+}
+.liquid-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 54px;
+  min-height: 44px;
+  vertical-align: middle;
+}
+.liquid-switch-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+}
+.liquid-switch-track {
+  position: relative;
+  width: 54px;
+  height: 32px;
+  border-radius: 999px;
+  background: #dbe3e0;
+  transition: background-color 260ms ease;
+  box-shadow: inset 0 1px 3px rgba(7, 26, 51, 0.12);
+}
+.liquid-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 1px 1px 2px #fff,
+    inset -1px -1px 2px rgba(7, 26, 51, 0.08),
+    0 2px 5px rgba(7, 26, 51, 0.18);
+  transition:
+    transform var(--motion-glass-duration) var(--motion-glass-ease),
+    width 220ms ease;
+}
+.liquid-switch-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 2px 1px 1px rgba(255, 255, 255, 0.95),
+    inset -2px -1px 2px rgba(7, 26, 51, 0.16);
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.65),
+    transparent 30% 70%,
+    rgba(255, 255, 255, 0.4)
+  );
+}
+.liquid-switch[data-dragging]
+  .liquid-switch-input
+  + .liquid-switch-track
+  .liquid-switch-thumb {
+  width: 28px;
+  transform: translateX(var(--switch-x));
+  transition: none;
+  background: rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(0.5px) saturate(160%);
+  backdrop-filter: blur(0.5px) saturate(160%);
+}
+.liquid-switch-input:checked + .liquid-switch-track {
+  background: #0d9f6e;
+}
+.liquid-switch-input:checked + .liquid-switch-track .liquid-switch-thumb {
+  transform: translateX(22px);
+}
+.liquid-switch-input:active + .liquid-switch-track .liquid-switch-thumb {
+  width: 30px;
+}
+.liquid-switch-input:checked:active
+  + .liquid-switch-track
+  .liquid-switch-thumb {
+  transform: translateX(18px);
+}
+.liquid-switch-input:focus-visible + .liquid-switch-track {
+  outline: 2px solid #0d9f6e;
+  outline-offset: 3px;
+}
+.liquid-switch-input:disabled {
+  cursor: not-allowed;
+}
+.liquid-switch:has(input:disabled) {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-control,
+  .liquid-glass-indicator,
+  .liquid-glass-icon,
+  .liquid-switch-track,
+  .liquid-switch-thumb {
+    transition: none;
+  }
+  .liquid-glass-lens {
+    animation: none;
+    scale: 1 !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-liquid-switcher] {
+    background: #edf0ef;
+  }
+  [data-liquid-switcher] .liquid-glass-lens {
+    background: #d5ddda;
+  }
+  .liquid-glass-scene {
+    filter: none !important;
+  }
+  .liquid-glass-lens::after {
+    display: none;
+  }
+  .liquid-switch .liquid-switch-thumb {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

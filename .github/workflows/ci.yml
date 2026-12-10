@@ -1,0 +1,30 @@
+name: Verificar codigo
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run doctor
+      - run: npm test
+      - run: python3 -B services/whatsapp/budget-guard.test.py
+      - run: node --test services/whatsapp/sync.test.mjs services/whatsapp/invitations.test.mjs services/whatsapp/verification.test.mjs services/whatsapp/departures.test.mjs
+      - run: npx tsc --noEmit
+      - run: npm run build

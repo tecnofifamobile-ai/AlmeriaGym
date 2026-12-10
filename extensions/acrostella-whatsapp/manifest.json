@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "AcroStella · WhatsApp",
+  "version": "1.2.0",
+  "description": "Sincroniza matrículas, compara grupos y prepara incorporaciones para confirmarlas manualmente.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://web.whatsapp.com/*", "https://almeriagym.example.invalid/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Sincronizar los grupos de AcroStella" },
+  "content_scripts": [{
+    "matches": ["https://web.whatsapp.com/*"],
+    "js": ["vendor/wppconnect-wa.js", "whatsapp-api.js"],
+    "world": "MAIN",
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://web.whatsapp.com/*", "https://almeriagym.example.invalid/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}

@@ -1,0 +1,25 @@
+[Unit]
+Description=AcroStella WhatsApp worker
+Requires=acrostella-budget.service
+After=acrostella-budget.service network-online.target
+
+[Service]
+Type=simple
+User=acrostella
+WorkingDirectory=/opt/acrostella-whatsapp
+EnvironmentFile=/etc/acrostella-whatsapp.env
+ExecStartPre=/usr/bin/timeout 30 /bin/sh -c 'until test -f /run/acrostella-budget-ready; do sleep 0.2; done'
+ExecStart=/usr/local/bin/node /opt/acrostella-whatsapp/worker.mjs
+Restart=on-failure
+RestartSec=30
+MemoryMax=550M
+CPUQuota=60%
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/acrostella-whatsapp
+
+[Install]
+WantedBy=multi-user.target

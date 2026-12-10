@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function SinAccesoPage(){return <section className="surface-card mx-auto max-w-xl space-y-4 p-6"><h1 className="text-2xl font-bold">No tienes acceso a esta sección</h1><p className="text-slate-600">Un administrador superior puede revisar los permisos de tu cuenta.</p><Link className="secondary-action" href="/dashboard">Volver a Inicio</Link></section>;}
